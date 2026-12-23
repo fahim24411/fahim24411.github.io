@@ -203,7 +203,7 @@ table.cmp img{width:90px;height:110px;object-fit:contain} .cname{font-weight:700
 <main class="wrap" id="top">
  <div class="page-title">
   <h1>Mobile Phone Price in Bangladesh</h1>
-  <p>Latest, popular and upcoming smartphones with full details — tap <b>Buy Now</b> to order directly in our WhatsApp inbox.</p>
+  <p>Latest and popular smartphones with full details — tap <b>Buy Now</b> to order directly in our WhatsApp inbox.</p>
  </div>
 
  <section class="panel" id="bandSection" aria-label="Phones by price range">
@@ -314,7 +314,7 @@ table.cmp img{width:90px;height:110px;object-fit:contain} .cname{font-weight:700
  <section class="panel note" aria-label="How to order">
   <div class="sec-head"><h2>How to Order</h2></div>
   <p>1) Tap the <b>Buy Now</b> button on the phone you like. 2) It opens our WhatsApp inbox directly with the phone name, RAM, storage and price already written — just press send. 3) We will confirm stock, the final price and delivery. Prices can change, so please confirm on WhatsApp before ordering.</p>
-  <p><b>Official</b> phones come through the Bangladesh warranty channel, <b>Unofficial</b> phones are imported units, and <b>Upcoming</b> models are arriving soon — ask us on WhatsApp about warranty and availability for the exact unit. The <b>Spec Score</b> is our quick rating of display, camera, battery, charging, RAM and storage.</p>
+  <p><b>Official</b> phones come through the Bangladesh warranty channel, <b>Unofficial</b> phones are imported units, — ask us on WhatsApp about warranty and availability for the exact unit. The <b>Spec Score</b> is our quick rating of display, camera, battery, charging, RAM and storage.</p>
   <p>Product images show the phone family and design; the exact color and finish may vary slightly by model and stock. Ask us on WhatsApp for real photos of the exact unit.</p>
  </section>
 </main>
@@ -475,14 +475,18 @@ Object.keys(CATALOG).forEach(function(brand){
   });
 });
 
-/* Official / Unofficial / Upcoming + Spec Score */
-var UPCOMING = ["iPhone 17","iPhone 17 Pro","iPhone 17 Pro Max","Pixel 10","Pixel 10 Pro",
-  "Galaxy S25","Galaxy S25 Ultra","Phone 3","GT 7","Mate X6"];
+/* Official / Unofficial / Upcoming + Spec Score.
+   Audited Dec 2026: every model in the catalog is already released
+   (Galaxy S25/S25 Ultra, iPhone 17 series, Pixel 10 series, Nothing
+   Phone 3, Realme GT 7, Huawei Mate X6 included), so none is Upcoming.
+   Add "Brand|Model" here ONLY for a truly unreleased future model;
+   released phones are Official, or Unofficial for imported brands. */
+var UPCOMING = [];
 var UNOFFICIAL_BRANDS = ["Apple","Google Pixel","OnePlus","Nothing","Huawei"];
 PHONES.forEach(function(p){
   p.camMp = parseInt(p.camera, 10) || 0;
   p.battMah = parseInt(p.battery, 10) || 0;
-  p.status = UPCOMING.indexOf(p.model) > -1 ? "Upcoming"
+  p.status = UPCOMING.indexOf(p.brand + "|" + p.model) > -1 ? "Upcoming"
     : UNOFFICIAL_BRANDS.indexOf(p.brand) > -1 ? "Unofficial" : "Official";
   var storPts = p.storage >= 1024 ? 7 : p.storage >= 512 ? 6 : p.storage >= 256 ? 4 : p.storage >= 128 ? 2 : 0;
   var dispPts = p.display.indexOf("LTPO") > -1 ? 6 : p.display.indexOf("AMOLED") > -1 ? 4
@@ -492,6 +496,8 @@ PHONES.forEach(function(p){
   p.score = Math.max(45, Math.min(98, Math.round(raw)));
 });
 function scoreClass(p){ return p.score >= 80 ? "hi" : p.score >= 65 ? "mid" : ""; }
+var HAS_UPCOMING = PHONES.some(function(p){ return p.status === "Upcoming"; });
+if (!HAS_UPCOMING) document.querySelectorAll('[data-status="Upcoming"]').forEach(function(a){ a.style.display = "none"; });
 
 document.getElementById("statPhones").textContent = PHONES.length.toLocaleString("en-IN") + "+";
 document.getElementById("statBrands").textContent = Object.keys(CATALOG).length;
@@ -810,9 +816,11 @@ document.addEventListener("click", function(e){
 function render(){
   var list = filtered();
   var home = (state.brand === "All" && !state.q && !state.band && !state.ram && !state.cam && !state.batt && !state.status);
-  ["trendSection","top10Section","popularSection","upcomingSection","officialSection","featureSection","vsSection","bandSection","brandSection"].forEach(function(id){
+  ["trendSection","top10Section","popularSection","officialSection","featureSection","vsSection","bandSection","brandSection"].forEach(function(id){
     var el=document.getElementById(id); if(el) el.style.display = home ? "" : "none";
   });
+  var upSec=document.getElementById("upcomingSection");
+  if(upSec) upSec.style.display = (home && HAS_UPCOMING) ? "" : "none";
   document.getElementById("resultsTitle").textContent = home ? "All Mobile Phones" :
     (state.q ? 'Search results for "' + state.q + '"' : (state.status ? state.status + " Mobile Phones" :
     (state.brand !== "All" ? state.brand + " Mobile Phones" : "Filtered Mobile Phones")));
@@ -891,7 +899,8 @@ function renderRows(){
   var off=uniqueModels(PHONES.filter(function(p){return p.status==="Official";})
     .sort(function(a,b){return (b.score+b.pop*20)-(a.score+a.pop*20);}),8).map(modelPick);
   document.getElementById("officialGrid").innerHTML=off.map(cardHTML).join("");
-  var pairs=[[byPop[0],byPop[1]],[up[0],up[1]],[off[0],off[1]],[byPop[2],byPop[3]]];
+  var pairs=[[byPop[0],byPop[1]], up.length>1 ? [up[0],up[1]] : [byPop[4],byPop[5]],[off[0],off[1]],[byPop[2],byPop[3]]]
+    .filter(function(pr){ return pr[0] && pr[1]; });
   document.getElementById("vsGrid").innerHTML=pairs.map(function(pr){
     function side(p){ return '<div class="vs-side"><img src="'+imgFor(p)+'" alt="'+p.name+' product image" loading="lazy">'+
       '<span class="vs-score">'+p.score+'%</span><h3>'+p.name+'</h3><div class="vs-price">'+fmt(p.price)+'</div>'+
