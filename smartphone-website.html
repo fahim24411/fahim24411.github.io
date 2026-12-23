@@ -53,6 +53,17 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surfa
 .hero-logo{background:#fff;border-radius:24px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(2deg)}
 .hero-logo img{width:100%;display:block;border-radius:16px}
 
+/* Trending / New Arrivals */
+.trend{padding:24px 0 2px}
+.trend-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.trend-head h2{margin:0;font-size:clamp(1.35rem,3.4vw,1.8rem);letter-spacing:-.02em}
+.trend-head h2 em{font-style:normal;color:var(--green)}
+.trend-head p{margin:4px 0 0;color:var(--muted)}
+.trend-pill{margin-left:auto;background:linear-gradient(135deg,#ff7a00,#e51d2e);color:#fff;font-weight:900;
+  font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.badge-trend{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#ff7a00,#e51d2e);color:#fff;
+  font-size:.68rem;font-weight:900;letter-spacing:.05em;padding:5px 9px;border-radius:999px;z-index:2}
+
 /* Filters */
 .filters{padding:20px 0 4px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -169,7 +180,7 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
       <h1>1000+ Smartphones,<br>all in <em>one place!</em></h1>
       <p>Find your favorite phone, check the full details, then tap the <b>Buy Now</b> button to order directly in our WhatsApp inbox.</p>
       <form class="searchbox" id="searchForm">
-        <input id="searchInput" type="search" placeholder="Search phones… e.g. Samsung A55, Redmi Note" aria-label="Search phones">
+        <input id="searchInput" type="search" placeholder="Search phones… e.g. iphone, SAMSUNG A55, Redmi Note" aria-label="Search phones">
         <button type="submit">Search</button>
       </form>
       <div class="stats">
@@ -183,6 +194,17 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
 </section>
 
 <main class="wrap">
+  <section class="trend" id="trendSection" aria-label="Trending and new arrivals">
+    <div class="trend-head">
+      <div>
+        <h2>Trending / <em>New Arrivals</em></h2>
+        <p>The latest and most popular phones, shown first.</p>
+      </div>
+      <span class="trend-pill">New first</span>
+    </div>
+    <div class="grid" id="trendGrid" style="padding-top:14px"></div>
+  </section>
+
   <section class="filters" aria-label="Filter">
     <div class="chips" id="brandChips"></div>
     <div class="frow">
@@ -208,6 +230,7 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
       <div class="fgroup">
         <label for="sortSel">Sort</label>
         <select id="sortSel">
+          <option value="trend" selected>Trending first</option>
           <option value="pop">Most popular</option>
           <option value="low">Price: low to high</option>
           <option value="high">Price: high to low</option>
@@ -305,6 +328,17 @@ var CHIPSETS = ["Helio G85","Helio G99","Dimensity 6020","Dimensity 7025","Dimen
  "Snapdragon 4 Gen 2","Snapdragon 6 Gen 1","Snapdragon 7s Gen 2","Snapdragon 7 Gen 3","Snapdragon 8 Gen 2",
  "Snapdragon 8 Gen 3","Exynos 1380","Exynos 1480","Tensor G3","Tensor G4","A15 Bionic","A16 Bionic","A17 Pro","A18 Pro"];
 
+/* Latest / trending models, ranked — these always come first. */
+var TREND_KEYS = [
+ "Apple|iPhone 17 Pro Max","Samsung|Galaxy S25 Ultra","Apple|iPhone 17 Pro","Google Pixel|Pixel 10 Pro",
+ "Samsung|Galaxy S25","Apple|iPhone 17","OnePlus|13","Xiaomi|Xiaomi 15","Vivo|X200 Pro","Oppo|Find X8 Pro",
+ "Honor|Magic 7 Pro","Nothing|Phone 3","Samsung|Galaxy Z Flip 6","Samsung|Galaxy Z Fold 6",
+ "Xiaomi|Redmi Note 14 Pro+","Xiaomi|Poco X7 Pro","Samsung|Galaxy A56","Realme|14 Pro+","Vivo|V50",
+ "Oppo|Reno 13 Pro","Google Pixel|Pixel 9a","Xiaomi|Poco F7","Realme|GT 7","Infinix|Note 50 Pro",
+ "Tecno|Camon 40 Pro","Samsung|Galaxy A36","Honor|X9c","OnePlus|Nord CE 5","Motorola|Edge 50 Pro",
+ "Nothing|Phone 3a Pro","Vivo|V50e","Oppo|Reno 13","Xiaomi|Redmi Note 14 Pro","Samsung|Galaxy A26",
+ "Realme|14 Pro","Infinix|GT 30 Pro","Tecno|Camon 40","Huawei|Mate X6","Huawei|Pura 70 Pro","itel|S25 Ultra"
+];
 function seedRand(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 function pick(arr, n){ return arr[Math.floor(seedRand(n) * arr.length)]; }
 
@@ -346,6 +380,7 @@ Object.keys(CATALOG).forEach(function(brand){
         chipset: brand === "Apple" ? pick(["A15 Bionic","A16 Bionic","A17 Pro","A18 Pro"], idx+11)
           : brand === "Google Pixel" ? pick(["Tensor G3","Tensor G4"], idx+11)
           : CHIPSETS[Math.min(CHIPSETS.length - 5, tier * 4 + Math.floor(seedRand(idx+11) * 4))],
+        trend: TREND_KEYS.indexOf(brand + "|" + model),
         grad: GRADIENTS[idx % GRADIENTS.length],
         pop: seedRand(idx + 99)
       });
@@ -364,7 +399,7 @@ function buyLink(p){
     "\n\nPlease confirm stock and delivery details.");
 }
 
-var state = { brand:"All", q:"", budget:0, ram:0, sort:"pop", shown:24 };
+var state = { brand:"All", q:"", budget:0, ram:0, sort:"trend", shown:24 };
 var grid = document.getElementById("grid");
 
 /* Brand chips */
@@ -381,6 +416,23 @@ var chipsBox = document.getElementById("brandChips");
   chipsBox.appendChild(btn);
 });
 
+/* Case-insensitive search: small, CAPITAL or MiXeD letters all match.
+   Trims/collapses spaces, matches brand + model in any order, partial
+   words, and no-space forms like "iphone17" or "note14". */
+function matchesSearch(p, rawQ){
+  var q = String(rawQ || "").trim().toLowerCase().replace(/\s+/g, " ");
+  if (!q) return true;
+  var hay = (p.name + " " + p.brand + " " + p.model + " " +
+             p.ram + "GB " + p.storage + "GB " + stor(p.storage)).toLowerCase();
+  var compactHay = hay.replace(/[^a-z0-9]/g, "");
+  var compactQ = q.replace(/[^a-z0-9]/g, "");
+  if (compactQ && compactHay.indexOf(compactQ) > -1) return true;
+  return q.split(" ").every(function(tok){
+    var t = tok.replace(/[^a-z0-9]/g, "");
+    return !t || hay.indexOf(tok) > -1 || compactHay.indexOf(t) > -1;
+  });
+}
+
 function filtered(){
   var list = PHONES.filter(function(p){
     if (state.brand !== "All" && p.brand !== state.brand) return false;
@@ -390,16 +442,17 @@ function filtered(){
     if (state.budget === 40000 && (p.price < 25000 || p.price > 40000)) return false;
     if (state.budget === 70000 && (p.price < 40000 || p.price > 70000)) return false;
     if (state.budget === 9999999 && p.price <= 70000) return false;
-    if (state.q){
-      var hay = (p.name + " " + p.brand + " " + p.ram + "GB " + p.storage + "GB").toLowerCase();
-      if (hay.indexOf(state.q) === -1) return false;
-    }
+    if (state.q && !matchesSearch(p, state.q)) return false;
     return true;
   });
   if (state.sort === "low") list.sort(function(a,b){ return a.price - b.price; });
   else if (state.sort === "high") list.sort(function(a,b){ return b.price - a.price; });
   else if (state.sort === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name); });
-  else list.sort(function(a,b){ return b.pop - a.pop; });
+  else if (state.sort === "pop") list.sort(function(a,b){ return b.pop - a.pop; });
+  else list.sort(function(a,b){
+    var ra = a.trend < 0 ? 9999 : a.trend, rb = b.trend < 0 ? 9999 : b.trend;
+    return ra !== rb ? ra - rb : b.pop - a.pop;
+  });
   return list;
 }
 
@@ -439,31 +492,49 @@ function imgFor(p){
   return "assets/phones/" + set[h % set.length] + ".jpg";
 }
 
+function cardHTML(p){
+  return '<article class="card">' +
+    '<div class="card-visual">' +
+      '<span class="badge">' + p.brand + '</span>' +
+      (p.trend >= 0 ? '<span class="badge-trend">TRENDING</span>' : '') +
+      '<img src="' + imgFor(p) + '" alt="' + p.name + ' product image" loading="lazy" decoding="async"></div>' +
+    '<div class="card-body"><h3>' + p.name + '</h3>' +
+      '<div class="specs"><span>' + p.ram + 'GB RAM</span><span>' + stor(p.storage) + '</span>' +
+      '<span>' + p.display + '</span><span>' + p.camera + '</span><span>' + p.battery + '</span></div>' +
+      '<div class="price">' + fmt(p.price) + ' <small>BDT</small></div>' +
+      '<div class="actions">' +
+        '<button class="btn-details" data-details="' + p.id + '">Details</button>' +
+        '<a class="btn-buy" href="' + buyLink(p) + '">' + WA_SVG + 'Buy Now</a>' +
+      '</div></div></article>';
+}
+
+/* Top trending / new models: one card per model (256GB variant when available) */
+function renderTrending(){
+  var picks = [];
+  TREND_KEYS.slice(0, 8).forEach(function(key){
+    var parts = key.split("|");
+    var variants = PHONES.filter(function(p){ return p.brand === parts[0] && p.model === parts[1]; });
+    var pick = variants.filter(function(p){ return p.storage === 256; })[0] || variants[0];
+    if (pick) picks.push(pick);
+  });
+  document.getElementById("trendGrid").innerHTML = picks.map(cardHTML).join("");
+}
+
+document.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-details]") : null;
+  if (btn) openSheet(PHONES[+btn.getAttribute("data-details") - 1]);
+});
+
 function render(){
   var list = filtered();
+  document.getElementById("trendSection").style.display =
+    (state.brand === "All" && !state.q && !state.budget && !state.ram) ? "" : "none";
   document.getElementById("resultCount").innerHTML = "<b>" + list.length.toLocaleString("en-IN") + "</b> phones found";
   document.getElementById("empty").hidden = list.length > 0;
-  var slice = list.slice(0, state.shown);
-  grid.innerHTML = slice.map(function(p){
-    return '<article class="card">' +
-      '<div class="card-visual">' +
-        '<span class="badge">' + p.brand + '</span>' +
-        '<img src="' + imgFor(p) + '" alt="' + p.name + ' product image" loading="lazy" decoding="async"></div>' +
-      '<div class="card-body"><h3>' + p.name + '</h3>' +
-        '<div class="specs"><span>' + p.ram + 'GB RAM</span><span>' + stor(p.storage) + '</span>' +
-        '<span>' + p.display + '</span><span>' + p.camera + '</span><span>' + p.battery + '</span></div>' +
-        '<div class="price">' + fmt(p.price) + ' <small>BDT</small></div>' +
-        '<div class="actions">' +
-          '<button class="btn-details" data-details="' + p.id + '">Details</button>' +
-          '<a class="btn-buy" href="' + buyLink(p) + '">' + WA_SVG + 'Buy Now</a>' +
-        '</div></div></article>';
-  }).join("");
-  grid.querySelectorAll("[data-details]").forEach(function(btn){
-    btn.onclick = function(){ openSheet(PHONES[+btn.getAttribute("data-details") - 1]); };
-  });
+  grid.innerHTML = list.slice(0, state.shown).map(cardHTML).join("");
   var lm = document.getElementById("loadMore");
   lm.style.display = list.length > state.shown ? "" : "none";
-  lm.textContent = "Show more phones (" + (list.length - state.shown).toLocaleString("en-IN") + " more) ↓";
+  lm.textContent = "Show more phones (" + (list.length - state.shown).toLocaleString("en-IN") + " more) \u2193";
 }
 
 document.getElementById("loadMore").onclick = function(){ state.shown += 24; render(); };
@@ -504,6 +575,7 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeS
 
 
 
+renderTrending();
 render();
 </script>
 </body>
