@@ -123,7 +123,7 @@ footer b{color:var(--ink)}
 /* Modal */
 .overlay{position:fixed;inset:0;background:rgba(5,10,5,.62);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
-.sheet{background:var(--surface);color:var(--ink);width:min(620px,100%);max-height:92vh;overflow:auto;
+.sheet{position:relative;background:var(--surface);color:var(--ink);width:min(620px,100%);max-height:92vh;overflow:auto;
   border-radius:24px 24px 0 0;padding:0 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 20px)}
 @media(min-width:640px){.overlay{align-items:center;padding:20px}.sheet{border-radius:24px}}
 .sheet-visual{height:320px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#fff;padding:18px}
@@ -154,6 +154,127 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
   .wa-top{padding:10px 13px}
 }
 
+
+/* Quick nav */
+.qnav{display:flex;gap:4px;flex-wrap:wrap;padding:0 0 8px}
+.qnav::-webkit-scrollbar{display:none}
+.qnav a{white-space:nowrap;text-decoration:none;font-weight:750;font-size:.92rem;padding:7px 12px;border-radius:999px;color:var(--muted)}
+.qnav a:hover{background:var(--surface2);color:var(--ink)}
+.qnav a b{color:var(--green)}
+
+/* Price bands */
+.bands{padding:22px 0 2px}
+.bands h2,.sec-head h2{margin:0;font-size:clamp(1.3rem,3.2vw,1.7rem);letter-spacing:-.02em}
+.bands h2 em,.sec-head h2 em{font-style:normal;color:var(--green)}
+.bands p,.sec-head p{margin:4px 0 0;color:var(--muted)}
+.band-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.band{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 8px;cursor:pointer;
+  text-align:center;color:var(--ink);box-shadow:var(--shadow)}
+.band b{display:block;font-size:1.02rem}
+.band span{display:block;font-size:.76rem;color:var(--muted);margin-top:3px;font-weight:650}
+.band.active{background:var(--dark);border-color:var(--dark);color:#8df04a}
+.band.active span{color:#b9d6b0}
+@media (prefers-color-scheme:dark){.band.active{background:#8df04a;color:#0c120c}.band.active span{color:#2c4a1e}}
+
+/* Status + spec score */
+.score{position:absolute;left:12px;bottom:12px;z-index:2;color:#fff;font-size:.7rem;font-weight:900;
+  letter-spacing:.03em;padding:5px 9px;border-radius:8px;background:#6b7a68}
+.score.hi{background:#159947}.score.mid{background:#e08a00}
+.status{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px}
+.status.official{background:#e2f6e4;color:#117a35}
+.status.unofficial{background:#fdeeda;color:#b35c00}
+.status.upcoming{background:#e6e9ff;color:#3b3fd1}
+@media (prefers-color-scheme:dark){
+ .status.official{background:#173d20;color:#7ee89a}
+ .status.unofficial{background:#42290d;color:#ffb35c}
+ .status.upcoming{background:#23255c;color:#aab0ff}}
+
+/* Compare */
+.btn-compare{width:100%;border:1.5px dashed var(--line);background:transparent;color:var(--muted);
+  font-weight:800;border-radius:12px;min-height:42px;cursor:pointer}
+.btn-compare.in{border-style:solid;border-color:var(--green);color:var(--green);background:var(--surface2)}
+.tray{position:fixed;left:16px;z-index:55;display:none;align-items:center;gap:10px;background:var(--dark);color:#eef6ec;
+  border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:min(560px,calc(100vw - 32px));
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+.tray.show{display:flex}
+.tray .titems{display:flex;gap:6px;min-width:0}
+.tray .titem{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:10px;padding:4px 6px 4px 4px;min-width:0}
+.tray .titem img{width:30px;height:36px;object-fit:contain;background:#fff;border-radius:6px;flex:none}
+.tray .titem span{font-size:.74rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.tray .tx{border:0;background:transparent;color:#ffb3b3;font-weight:900;cursor:pointer;min-height:32px;padding:0 2px}
+.tray .tgo{border:0;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-weight:900;
+  border-radius:11px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tray .tgo:disabled{opacity:.45;cursor:default}
+.tray .tclear{border:0;background:transparent;color:#cfe6c8;font-weight:750;cursor:pointer;min-height:44px;white-space:nowrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);z-index:70;background:var(--dark);color:#fff;
+  font-weight:750;font-size:.92rem;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;
+  max-width:calc(100vw - 32px);text-align:center;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 156px)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+body.has-tray{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 170px)}
+
+/* Top 10 */
+.top10{padding:26px 0 2px}
+.top-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.top-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);min-width:0}
+.rank{font-size:1.5rem;font-weight:900;color:var(--green);min-width:34px;text-align:center}
+.rank.top3{color:#e08a00}
+.top-item img{width:52px;height:64px;object-fit:contain;background:#fff;border-radius:8px;flex:none}
+.top-info{flex:1;min-width:0}
+.top-info h3{margin:0;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.top-price{font-weight:900}
+.top-score{font-size:.72rem;font-weight:900;color:#fff;background:#159947;border-radius:7px;padding:3px 7px}
+.top-score.mid{background:#e08a00}.top-score.low{background:#6b7a68}
+.top-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+.top-actions button,.top-actions a{min-height:36px;border-radius:9px;font-weight:800;font-size:.82rem;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 12px;cursor:pointer;text-decoration:none}
+.top-actions button{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.top-actions a{background:var(--wa);color:#fff}
+
+/* Phone Finder */
+.finder{margin-top:28px;background:linear-gradient(135deg,#0c120c,#173d12);color:#f2fbf0;border-radius:22px;padding:22px}
+.finder h2{margin:0;font-size:clamp(1.3rem,3.2vw,1.7rem)}
+.finder h2 em{font-style:normal;color:#7ee82e}
+.finder p{margin:5px 0 0;color:#cfe6c8}
+.finder-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.finder .fgroup label{color:#b9d6b0}
+.finder select{width:100%;border:0;min-height:46px}
+.finder-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-find{flex:1;min-width:200px;border:0;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;
+  font-weight:900;font-size:1.05rem;border-radius:13px;min-height:52px;cursor:pointer}
+.btn-reset{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:800;
+  border-radius:13px;min-height:52px;padding:0 22px;cursor:pointer}
+
+/* Compare sheet */
+.sheet.wide{width:min(880px,100%)}
+.cmp-wrap{padding:20px 18px 4px}
+.cmp-wrap h2{margin:0 0 4px}
+.cmp-wrap p{margin:0 0 14px;color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}
+table.cmp th,table.cmp td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;word-wrap:break-word}
+table.cmp td:first-child,table.cmp th:first-child{text-align:left;color:var(--muted);font-weight:750;width:21%}
+table.cmp img{width:64px;height:80px;object-fit:contain;background:#fff;border-radius:8px}
+table.cmp .cname{font-weight:850;font-size:.92rem}
+table.cmp .cprice{font-weight:900;color:var(--green)}
+.cmp-buy{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--wa);color:#fff;font-weight:900;
+  text-decoration:none;border-radius:10px;min-height:42px;padding:0 10px;font-size:.85rem}
+.cmp-buy svg{width:15px;height:15px}
+
+@media(max-width:760px){
+  .band-row{grid-template-columns:repeat(3,1fr)}
+  .top-list{grid-template-columns:1fr}
+  .finder-grid{grid-template-columns:1fr 1fr}
+  .finder{padding:18px 16px}
+  .tray{left:10px;right:10px;max-width:none;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 82px)}
+  .tray .titem span{display:none}
+  .top-info h3{white-space:normal}
+  table.cmp{font-size:.8rem}
+  table.cmp img{width:46px;height:58px}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-visual img{transition:none}.card:hover .card-visual img{transform:none}}
 </style>
 </head>
@@ -172,6 +293,13 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
       <span>WhatsApp Order</span>
     </a>
   </div>
+  <nav class="wrap qnav" aria-label="Quick links">
+    <a href="#trendSection">Trending</a>
+    <a href="#top10Section">Top 10</a>
+    <a href="#finderSection">Phone Finder</a>
+    <a href="#" id="navCompare">Compare <b id="navCompareCount">(0)</b></a>
+    <a href="#allPhones">All Phones</a>
+  </nav>
 </header>
 
 <section class="hero">
@@ -194,6 +322,12 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
 </section>
 
 <main class="wrap">
+  <section class="bands" aria-label="Shop by budget">
+    <h2>Choose your <em>budget</em></h2>
+    <p>Tap a price range to see phones in that budget.</p>
+    <div class="band-row" id="bandRow"></div>
+  </section>
+
   <section class="trend" id="trendSection" aria-label="Trending and new arrivals">
     <div class="trend-head">
       <div>
@@ -205,32 +339,102 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
     <div class="grid" id="trendGrid" style="padding-top:14px"></div>
   </section>
 
-  <section class="filters" aria-label="Filter">
+  <section class="top10" id="top10Section" aria-label="Top 10 phones">
+    <div class="sec-head">
+      <h2>Top 10 <em>Phones</em></h2>
+      <p>Our most popular picks right now, ranked by spec score and demand.</p>
+    </div>
+    <div class="top-list" id="topList"></div>
+  </section>
+
+  <section class="finder" id="finderSection" aria-label="Phone finder">
+    <h2>Phone <em>Finder</em></h2>
+    <p>Tell us your budget and must-have specs — we will shortlist matching phones.</p>
+    <div class="finder-grid">
+      <div class="fgroup"><label for="finderBudget">Budget</label>
+        <select id="finderBudget">
+          <option value="">Any budget</option>
+          <option value="u10">Under ৳10,000</option>
+          <option value="10-20">৳10,000 – 20,000</option>
+          <option value="20-30">৳20,000 – 30,000</option>
+          <option value="30-50">৳30,000 – 50,000</option>
+          <option value="50p">Above ৳50,000</option>
+        </select></div>
+      <div class="fgroup"><label for="finderBrand">Brand</label>
+        <select id="finderBrand"><option value="All">All brands</option></select></div>
+      <div class="fgroup"><label for="finderCamera">Camera</label>
+        <select id="finderCamera">
+          <option value="0">Any camera</option>
+          <option value="50">50MP or more</option>
+          <option value="108">108MP or more</option>
+          <option value="200">200MP</option>
+        </select></div>
+      <div class="fgroup"><label for="finderBattery">Battery</label>
+        <select id="finderBattery">
+          <option value="0">Any battery</option>
+          <option value="5000">5000mAh or more</option>
+          <option value="5400">5400mAh or more</option>
+          <option value="6000">6000mAh</option>
+        </select></div>
+      <div class="fgroup"><label for="finderRam">RAM</label>
+        <select id="finderRam">
+          <option value="0">Any RAM</option>
+          <option value="6">6GB or more</option>
+          <option value="8">8GB or more</option>
+          <option value="12">12GB or more</option>
+        </select></div>
+    </div>
+    <div class="finder-btns">
+      <button class="btn-find" id="finderGo">Find My Phone</button>
+      <button class="btn-reset" id="finderReset">Reset all filters</button>
+    </div>
+  </section>
+
+  <section class="filters" id="allPhones" aria-label="Filter">
     <div class="chips" id="brandChips"></div>
     <div class="frow">
       <div class="fgroup">
         <label for="budgetSel">Budget</label>
         <select id="budgetSel">
-          <option value="0">All budgets</option>
-          <option value="15000">Under ৳15,000</option>
-          <option value="25000">৳15,000 – 25,000</option>
-          <option value="40000">৳25,000 – 40,000</option>
-          <option value="70000">৳40,000 – 70,000</option>
-          <option value="9999999">Above ৳70,000</option>
+          <option value="">All budgets</option>
+          <option value="u10">Under ৳10,000</option>
+          <option value="10-20">৳10,000 – 20,000</option>
+          <option value="20-30">৳20,000 – 30,000</option>
+          <option value="30-50">৳30,000 – 50,000</option>
+          <option value="50p">Above ৳50,000</option>
         </select>
       </div>
       <div class="fgroup">
         <label for="ramSel">RAM</label>
         <select id="ramSel">
           <option value="0">All RAM</option>
-          <option value="4">4GB</option><option value="6">6GB</option>
-          <option value="8">8GB</option><option value="12">12GB</option><option value="16">16GB</option>
+          <option value="4">4GB or more</option><option value="6">6GB or more</option>
+          <option value="8">8GB or more</option><option value="12">12GB or more</option><option value="16">16GB</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label for="camSel">Camera</label>
+        <select id="camSel">
+          <option value="0">Any camera</option>
+          <option value="50">50MP or more</option>
+          <option value="108">108MP or more</option>
+          <option value="200">200MP</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label for="battSel">Battery</label>
+        <select id="battSel">
+          <option value="0">Any battery</option>
+          <option value="5000">5000mAh or more</option>
+          <option value="5400">5400mAh or more</option>
+          <option value="6000">6000mAh</option>
         </select>
       </div>
       <div class="fgroup">
         <label for="sortSel">Sort</label>
         <select id="sortSel">
           <option value="trend" selected>Trending first</option>
+          <option value="latest">Latest first</option>
           <option value="pop">Most popular</option>
           <option value="low">Price: low to high</option>
           <option value="high">Price: high to low</option>
@@ -251,6 +455,7 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
   <section class="note">
     <h2>How to order</h2>
     <p>1) Tap the <b>Buy Now</b> button on the phone you like. 2) It opens our WhatsApp inbox directly with the phone name, RAM, storage and price already written — just press send. 3) We will confirm stock, the final price and delivery. Prices can change, so please confirm on WhatsApp before ordering.</p>
+    <p style="margin-top:10px"><b>Official</b> phones come through the Bangladesh warranty channel, <b>Unofficial</b> phones are imported units, and <b>Upcoming</b> models are arriving soon — ask us on WhatsApp about warranty and availability for the exact unit. The <b>Spec Score</b> is our quick rating of display, camera, battery, charging, RAM and storage.</p>
     <p style="margin-top:10px">Product images show the phone family and design; the exact color and finish may vary slightly by model and stock. Ask us on WhatsApp for real photos of the exact unit.</p>
   </section>
 </main>
@@ -266,6 +471,24 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
 </a>
 
 
+
+<div class="tray" id="compareTray" aria-label="Compare list">
+  <div class="titems" id="trayItems"></div>
+  <button class="tclear" id="trayClear">Clear</button>
+  <button class="tgo" id="trayGo">Compare</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="overlay" id="compareOverlay" role="dialog" aria-modal="true" aria-label="Compare phones">
+  <div class="sheet wide">
+    <div class="cmp-wrap">
+      <button class="close" id="closeCompare" aria-label="Close compare" style="position:absolute">✕</button>
+      <h2>Compare phones</h2>
+      <p>Side by side — tap Buy Now on the one you like.</p>
+      <div id="compareTable"></div>
+    </div>
+  </div>
+</div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetName">
   <div class="sheet">
@@ -283,6 +506,7 @@ table.spec td:first-child{color:var(--muted);font-weight:700;width:42%}
       Buy Now
     </a>
     <p class="sheet-hint">Tap to open WhatsApp with the phone name already written for you.</p>
+    <div style="margin:14px 22px 0"><button class="btn-compare" id="sheetCompare">+ Add to Compare</button></div>
   </div>
 </div>
 
@@ -345,7 +569,7 @@ function pick(arr, n){ return arr[Math.floor(seedRand(n) * arr.length)]; }
 var PHONES = [];
 var idx = 0;
 Object.keys(CATALOG).forEach(function(brand){
-  CATALOG[brand].forEach(function(entry){
+  CATALOG[brand].forEach(function(entry, mi){
     var model = entry[0], base = entry[1];
     var tier = base < 18000 ? 0 : base < 32000 ? 1 : base < 60000 ? 2 : 3;
     var variants = tier === 0 ? [[4,64],[4,128],[6,128],[8,128],[8,256]]
@@ -381,12 +605,31 @@ Object.keys(CATALOG).forEach(function(brand){
           : brand === "Google Pixel" ? pick(["Tensor G3","Tensor G4"], idx+11)
           : CHIPSETS[Math.min(CHIPSETS.length - 5, tier * 4 + Math.floor(seedRand(idx+11) * 4))],
         trend: TREND_KEYS.indexOf(brand + "|" + model),
+        seq: CATALOG[brand].length > 1 ? mi / (CATALOG[brand].length - 1) : 1,
         grad: GRADIENTS[idx % GRADIENTS.length],
         pop: seedRand(idx + 99)
       });
     });
   });
 });
+
+/* Official / Unofficial / Upcoming + Spec Score */
+var UPCOMING = ["iPhone 17","iPhone 17 Pro","iPhone 17 Pro Max","Pixel 10","Pixel 10 Pro",
+  "Galaxy S25","Galaxy S25 Ultra","Phone 3","GT 7","Mate X6"];
+var UNOFFICIAL_BRANDS = ["Apple","Google Pixel","OnePlus","Nothing","Huawei"];
+PHONES.forEach(function(p){
+  p.camMp = parseInt(p.camera, 10) || 0;
+  p.battMah = parseInt(p.battery, 10) || 0;
+  p.status = UPCOMING.indexOf(p.model) > -1 ? "Upcoming"
+    : UNOFFICIAL_BRANDS.indexOf(p.brand) > -1 ? "Unofficial" : "Official";
+  var storPts = p.storage >= 1024 ? 7 : p.storage >= 512 ? 6 : p.storage >= 256 ? 4 : p.storage >= 128 ? 2 : 0;
+  var dispPts = p.display.indexOf("LTPO") > -1 ? 6 : p.display.indexOf("AMOLED") > -1 ? 4
+    : p.display.indexOf("OLED") > -1 ? 5 : p.display.indexOf("FHD") > -1 ? 2 : 0;
+  var raw = 42 + p.tier * 9 + p.ram * 0.9 + storPts + (p.camMp / 200) * 8
+    + Math.max(0, (p.battMah - 3000) / 3000) * 6 + (parseInt(p.charge, 10) / 120) * 5 + dispPts;
+  p.score = Math.max(45, Math.min(98, Math.round(raw)));
+});
+function scoreClass(p){ return p.score >= 80 ? "hi" : p.score >= 65 ? "mid" : ""; }
 
 document.getElementById("statPhones").textContent = PHONES.length.toLocaleString("en-IN") + "+";
 document.getElementById("statBrands").textContent = Object.keys(CATALOG).length;
@@ -399,7 +642,8 @@ function buyLink(p){
     "\n\nPlease confirm stock and delivery details.");
 }
 
-var state = { brand:"All", q:"", budget:0, ram:0, sort:"trend", shown:24 };
+var state = { brand:"All", q:"", band:"", ram:0, cam:0, batt:0, sort:"trend", shown:24 };
+var BANDS = { "u10":[0,10000], "10-20":[10000,20000], "20-30":[20000,30000], "30-50":[30000,50000], "50p":[50000,Infinity] };
 var grid = document.getElementById("grid");
 
 /* Brand chips */
@@ -411,7 +655,7 @@ var chipsBox = document.getElementById("brandChips");
   btn.onclick = function(){
     state.brand = b; state.shown = 24;
     chipsBox.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
-    btn.classList.add("active"); render();
+    btn.classList.add("active"); syncFilterUI(); render();
   };
   chipsBox.appendChild(btn);
 });
@@ -436,12 +680,11 @@ function matchesSearch(p, rawQ){
 function filtered(){
   var list = PHONES.filter(function(p){
     if (state.brand !== "All" && p.brand !== state.brand) return false;
-    if (state.ram && p.ram !== state.ram) return false;
-    if (state.budget === 15000 && p.price >= 15000) return false;
-    if (state.budget === 25000 && (p.price < 15000 || p.price > 25000)) return false;
-    if (state.budget === 40000 && (p.price < 25000 || p.price > 40000)) return false;
-    if (state.budget === 70000 && (p.price < 40000 || p.price > 70000)) return false;
-    if (state.budget === 9999999 && p.price <= 70000) return false;
+    if (state.ram && p.ram < state.ram) return false;
+    if (state.cam && p.camMp < state.cam) return false;
+    if (state.batt && p.battMah < state.batt) return false;
+    if (state.band && BANDS[state.band] &&
+        (p.price < BANDS[state.band][0] || p.price >= BANDS[state.band][1])) return false;
     if (state.q && !matchesSearch(p, state.q)) return false;
     return true;
   });
@@ -449,6 +692,13 @@ function filtered(){
   else if (state.sort === "high") list.sort(function(a,b){ return b.price - a.price; });
   else if (state.sort === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name); });
   else if (state.sort === "pop") list.sort(function(a,b){ return b.pop - a.pop; });
+  else if (state.sort === "latest") list.sort(function(a,b){
+    var ua = a.status === "Upcoming" ? 1 : 0, ub = b.status === "Upcoming" ? 1 : 0;
+    if (ua !== ub) return ub - ua;
+    var ra = a.trend < 0 ? 9999 : a.trend, rb = b.trend < 0 ? 9999 : b.trend;
+    if ((ra < 9999) !== (rb < 9999)) return ra < rb ? -1 : 1;
+    return b.seq !== a.seq ? b.seq - a.seq : b.pop - a.pop;
+  });
   else list.sort(function(a,b){
     var ra = a.trend < 0 ? 9999 : a.trend, rb = b.trend < 0 ? 9999 : b.trend;
     return ra !== rb ? ra - rb : b.pop - a.pop;
@@ -456,6 +706,7 @@ function filtered(){
   return list;
 }
 
+var compareIds = [];
 var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>';
 
 /* Real product photos per brand / model family (assets/phones/*.jpg).
@@ -495,18 +746,178 @@ function imgFor(p){
 function cardHTML(p){
   return '<article class="card">' +
     '<div class="card-visual">' +
-      '<span class="badge">' + p.brand + '</span>' +
+      '<span class="badge">' + (p.brand === "Google Pixel" ? "Pixel" : p.brand) + '</span>' +
       (p.trend >= 0 ? '<span class="badge-trend">TRENDING</span>' : '') +
+      '<span class="score ' + scoreClass(p) + '">SPEC SCORE ' + p.score + '%</span>' +
       '<img src="' + imgFor(p) + '" alt="' + p.name + ' product image" loading="lazy" decoding="async"></div>' +
     '<div class="card-body"><h3>' + p.name + '</h3>' +
+      '<div><span class="status ' + p.status.toLowerCase() + '">' + p.status + '</span></div>' +
       '<div class="specs"><span>' + p.ram + 'GB RAM</span><span>' + stor(p.storage) + '</span>' +
       '<span>' + p.display + '</span><span>' + p.camera + '</span><span>' + p.battery + '</span></div>' +
       '<div class="price">' + fmt(p.price) + ' <small>BDT</small></div>' +
       '<div class="actions">' +
         '<button class="btn-details" data-details="' + p.id + '">Details</button>' +
         '<a class="btn-buy" href="' + buyLink(p) + '">' + WA_SVG + 'Buy Now</a>' +
-      '</div></div></article>';
+      '</div>' +
+      '<button class="btn-compare' + (compareIds.indexOf(p.id) > -1 ? ' in' : '') + '" data-compare="' + p.id + '">' +
+        (compareIds.indexOf(p.id) > -1 ? '✓ In Compare — tap to remove' : '+ Add to Compare') + '</button>' +
+      '</div></article>';
 }
+
+
+/* ---------- Price-band quick chips ---------- */
+var BAND_DEFS = [
+  ["u10","Under ৳10k","Budget picks"],["10-20","৳10k – 20k","Everyday phones"],
+  ["20-30","৳20k – 30k","Best value"],["30-50","৳30k – 50k","Premium feel"],
+  ["50p","৳50k+","Flagships"]
+];
+var bandRow = document.getElementById("bandRow");
+BAND_DEFS.forEach(function(bd){
+  var n = PHONES.filter(function(p){ return p.price >= BANDS[bd[0]][0] && p.price < BANDS[bd[0]][1]; }).length;
+  var btn = document.createElement("button");
+  btn.className = "band"; btn.setAttribute("data-band", bd[0]);
+  btn.innerHTML = "<b>" + bd[1] + "</b><span>" + bd[2] + " · " + n.toLocaleString("en-IN") + " phones</span>";
+  btn.onclick = function(){
+    state.band = state.band === bd[0] ? "" : bd[0];
+    state.shown = 24; syncFilterUI(); render();
+    document.getElementById("allPhones").scrollIntoView({behavior:"smooth"});
+  };
+  bandRow.appendChild(btn);
+});
+
+/* ---------- Top 10 ---------- */
+function renderTop10(){
+  var byModel = {};
+  PHONES.forEach(function(p){
+    var k = p.brand + "|" + p.model;
+    if (!byModel[k] || p.storage === 256) byModel[k] = p;
+  });
+  var ranked = Object.keys(byModel).map(function(k){ return byModel[k]; }).sort(function(a,b){
+    function rank(p){ return p.score + p.pop * 30 - (p.trend >= 0 ? p.trend * 0.3 : 15); }
+    return rank(b) - rank(a);
+  }).slice(0, 10);
+  document.getElementById("topList").innerHTML = ranked.map(function(p, i){
+    return '<div class="top-item"><div class="rank' + (i < 3 ? " top3" : "") + '">' + (i + 1) + '</div>' +
+      '<img src="' + imgFor(p) + '" alt="' + p.name + ' product image" loading="lazy">' +
+      '<div class="top-info"><h3>' + p.name + '</h3>' +
+      '<div class="top-meta"><span class="top-price">' + fmt(p.price) + '</span>' +
+      '<span class="status ' + p.status.toLowerCase() + '">' + p.status + '</span>' +
+      '<span class="top-score ' + (p.score >= 80 ? "" : p.score >= 65 ? "mid" : "low") + '">' + p.score + '%</span></div>' +
+      '<div class="top-meta" style="color:var(--muted);font-size:.8rem;font-weight:650">' +
+        p.ram + 'GB RAM · ' + stor(p.storage) + ' · ' + p.camera + ' · ' + p.battery + '</div></div>' +
+      '<div class="top-actions"><button data-details="' + p.id + '">Details</button>' +
+      '<a href="' + buyLink(p) + '">Buy Now</a></div></div>';
+  }).join("");
+}
+
+/* ---------- Phone Finder ---------- */
+var finderBrand = document.getElementById("finderBrand");
+Object.keys(CATALOG).forEach(function(b){
+  var o = document.createElement("option"); o.value = b; o.textContent = b; finderBrand.appendChild(o);
+});
+function syncFilterUI(){
+  document.getElementById("budgetSel").value = state.band;
+  document.getElementById("ramSel").value = String(state.ram);
+  document.getElementById("camSel").value = String(state.cam);
+  document.getElementById("battSel").value = String(state.batt);
+  document.getElementById("finderBudget").value = state.band;
+  document.getElementById("finderBrand").value = state.brand;
+  document.getElementById("finderCamera").value = String(state.cam);
+  document.getElementById("finderBattery").value = String(state.batt);
+  document.getElementById("finderRam").value = String(state.ram);
+  bandRow.querySelectorAll(".band").forEach(function(el){
+    el.classList.toggle("active", el.getAttribute("data-band") === state.band);
+  });
+  chipsBox.querySelectorAll(".chip").forEach(function(c, i){
+    c.classList.toggle("active", (i === 0 ? "All" : Object.keys(CATALOG)[i - 1]) === state.brand);
+  });
+}
+document.getElementById("finderGo").onclick = function(){
+  state.band = document.getElementById("finderBudget").value;
+  state.brand = document.getElementById("finderBrand").value;
+  state.cam = +document.getElementById("finderCamera").value;
+  state.batt = +document.getElementById("finderBattery").value;
+  state.ram = +document.getElementById("finderRam").value;
+  state.shown = 24; syncFilterUI(); render();
+  document.getElementById("allPhones").scrollIntoView({behavior:"smooth"});
+  var n = filtered().length;
+  toast(n ? n.toLocaleString("en-IN") + " phones match your finder picks" : "No phones match — try relaxing a filter");
+};
+document.getElementById("finderReset").onclick = function(){
+  state.brand = "All"; state.q = ""; state.band = ""; state.ram = 0; state.cam = 0; state.batt = 0;
+  state.sort = "trend"; state.shown = 24;
+  document.getElementById("searchInput").value = "";
+  document.getElementById("sortSel").value = "trend";
+  syncFilterUI(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+
+/* ---------- Compare (up to 3) ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+function refreshCards(){ renderTrending(); renderTop10(); render(); }
+function renderTray(){
+  var tray = document.getElementById("compareTray");
+  document.getElementById("navCompareCount").textContent = "(" + compareIds.length + ")";
+  tray.classList.toggle("show", compareIds.length > 0);
+  document.body.classList.toggle("has-tray", compareIds.length > 0);
+  document.getElementById("trayItems").innerHTML = compareIds.map(function(id){
+    var p = PHONES[id - 1];
+    return '<div class="titem"><img src="' + imgFor(p) + '" alt="">' +
+      '<span>' + p.name + '</span>' +
+      '<button class="tx" data-uncompare="' + id + '" aria-label="Remove ' + p.name + ' from compare">✕</button></div>';
+  }).join("");
+  var go = document.getElementById("trayGo");
+  go.disabled = compareIds.length < 2;
+  go.textContent = compareIds.length < 2 ? "Add " + (2 - compareIds.length) + " more" : "Compare (" + compareIds.length + ")";
+}
+function toggleCompare(id){
+  var i = compareIds.indexOf(id);
+  if (i > -1) compareIds.splice(i, 1);
+  else if (compareIds.length >= 3){ toast("Compare holds up to 3 phones — remove one first"); return; }
+  else { compareIds.push(id); toast(PHONES[id - 1].name + " added to compare"); }
+  renderTray(); refreshCards();
+}
+document.getElementById("trayClear").onclick = function(){ compareIds = []; renderTray(); refreshCards(); };
+function openCompare(){
+  if (compareIds.length < 2){ toast("Add at least 2 phones to compare"); return; }
+  var ps = compareIds.map(function(id){ return PHONES[id - 1]; });
+  function row(label, fn){
+    return "<tr><td>" + label + "</td>" + ps.map(function(p){ return "<td>" + fn(p) + "</td>"; }).join("") + "</tr>";
+  }
+  document.getElementById("compareTable").innerHTML = '<table class="cmp"><tr><td></td>' +
+    ps.map(function(p){ return '<td><img src="' + imgFor(p) + '" alt="' + p.name + ' product image"></td>'; }).join("") + "</tr>" +
+    row("Phone", function(p){ return '<span class="cname">' + p.name + "</span>"; }) +
+    row("Price", function(p){ return '<span class="cprice">' + fmt(p.price) + "</span>"; }) +
+    row("Status", function(p){ return '<span class="status ' + p.status.toLowerCase() + '">' + p.status + "</span>"; }) +
+    row("Spec Score", function(p){ return "<b>" + p.score + "%</b>"; }) +
+    row("RAM / Storage", function(p){ return p.ram + "GB / " + stor(p.storage); }) +
+    row("Display", function(p){ return p.display; }) +
+    row("Main Camera", function(p){ return p.camera; }) +
+    row("Front Camera", function(p){ return p.front; }) +
+    row("Battery", function(p){ return p.battery; }) +
+    row("Charging", function(p){ return p.charge; }) +
+    row("Processor", function(p){ return p.chipset; }) +
+    row("", function(p){ return '<a class="cmp-buy" href="' + buyLink(p) + '">' + WA_SVG + "Buy Now</a>"; }) +
+    "</table>";
+  document.getElementById("compareOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeCompare(){
+  document.getElementById("compareOverlay").classList.remove("open");
+  if (!document.getElementById("overlay").classList.contains("open")) document.body.style.overflow = "";
+}
+document.getElementById("trayGo").onclick = openCompare;
+document.getElementById("closeCompare").onclick = closeCompare;
+document.getElementById("compareOverlay").addEventListener("click", function(e){
+  if (e.target === this) closeCompare();
+});
+document.getElementById("navCompare").onclick = function(e){ e.preventDefault(); openCompare(); };
 
 /* Top trending / new models: one card per model (256GB variant when available) */
 function renderTrending(){
@@ -521,14 +932,20 @@ function renderTrending(){
 }
 
 document.addEventListener("click", function(e){
-  var btn = e.target.closest ? e.target.closest("[data-details]") : null;
+  if (!e.target.closest) return;
+  var cmp = e.target.closest("[data-compare]");
+  if (cmp){ toggleCompare(+cmp.getAttribute("data-compare")); return; }
+  var unc = e.target.closest("[data-uncompare]");
+  if (unc){ toggleCompare(+unc.getAttribute("data-uncompare")); return; }
+  var btn = e.target.closest("[data-details]");
   if (btn) openSheet(PHONES[+btn.getAttribute("data-details") - 1]);
 });
 
 function render(){
   var list = filtered();
-  document.getElementById("trendSection").style.display =
-    (state.brand === "All" && !state.q && !state.budget && !state.ram) ? "" : "none";
+  var home = (state.brand === "All" && !state.q && !state.band && !state.ram && !state.cam && !state.batt);
+  document.getElementById("trendSection").style.display = home ? "" : "none";
+  document.getElementById("top10Section").style.display = home ? "" : "none";
   document.getElementById("resultCount").innerHTML = "<b>" + list.length.toLocaleString("en-IN") + "</b> phones found";
   document.getElementById("empty").hidden = list.length > 0;
   grid.innerHTML = list.slice(0, state.shown).map(cardHTML).join("");
@@ -538,8 +955,10 @@ function render(){
 }
 
 document.getElementById("loadMore").onclick = function(){ state.shown += 24; render(); };
-document.getElementById("budgetSel").onchange = function(e){ state.budget = +e.target.value; state.shown = 24; render(); };
-document.getElementById("ramSel").onchange = function(e){ state.ram = +e.target.value; state.shown = 24; render(); };
+document.getElementById("budgetSel").onchange = function(e){ state.band = e.target.value; state.shown = 24; syncFilterUI(); render(); };
+document.getElementById("ramSel").onchange = function(e){ state.ram = +e.target.value; state.shown = 24; syncFilterUI(); render(); };
+document.getElementById("camSel").onchange = function(e){ state.cam = +e.target.value; state.shown = 24; syncFilterUI(); render(); };
+document.getElementById("battSel").onchange = function(e){ state.batt = +e.target.value; state.shown = 24; syncFilterUI(); render(); };
 document.getElementById("sortSel").onchange = function(e){ state.sort = e.target.value; state.shown = 24; render(); };
 var searchInput = document.getElementById("searchInput");
 searchInput.addEventListener("input", function(){ state.q = searchInput.value.trim().toLowerCase(); state.shown = 24; render(); });
@@ -557,6 +976,7 @@ function openSheet(p){
   document.getElementById("sheetPrice").textContent = fmt(p.price) + " BDT";
   var rows = [
     ["Brand", p.brand], ["Model", p.model],
+    ["Status", p.status], ["Spec Score", p.score + "%"],
     ["RAM / Storage", p.ram + "GB / " + stor(p.storage)],
     ["Display", p.display], ["Main Camera", p.camera], ["Front Camera", p.front],
     ["Battery", p.battery], ["Charging", p.charge], ["Processor", p.chipset]
@@ -565,17 +985,25 @@ function openSheet(p){
     return "<tr><td>" + r[0] + "</td><td><b>" + r[1] + "</b></td></tr>";
   }).join("");
   document.getElementById("sheetBuy").href = buyLink(p);
+  var sc = document.getElementById("sheetCompare");
+  var inCmp = compareIds.indexOf(p.id) > -1;
+  sc.className = "btn-compare" + (inCmp ? " in" : "");
+  sc.textContent = inCmp ? "✓ In Compare — tap to remove" : "+ Add to Compare";
+  sc.onclick = function(){ toggleCompare(p.id); openSheet(p); };
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
 }
 function closeSheet(){ overlay.classList.remove("open"); document.body.style.overflow = ""; }
 document.getElementById("closeSheet").onclick = closeSheet;
 overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
-document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeSheet(); closeCompare(); } });
 
 
 
 renderTrending();
+renderTop10();
+renderTray();
+syncFilterUI();
 render();
 </script>
 </body>
