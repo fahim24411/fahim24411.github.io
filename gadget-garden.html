@@ -222,7 +222,7 @@ table.cmp img{width:90px;height:110px;object-fit:contain} .cname{font-weight:700
 <main class="wrap" id="top">
  <div class="page-title">
   <h1>Gadget Garden Bangladesh — Mobile Phone Price in Bangladesh</h1>
-  <p>Latest and popular smartphones with full details — tap <b>Buy Now</b> to order directly in our WhatsApp inbox.</p>
+  <p>Latest and popular smartphones with full details — tap <b>Buy Now</b> to order directly in our WhatsApp inbox.</p><p id="gg-visitor-counter" style="margin:12px 0 0"><span style="display:inline-block;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600">👁 Page visits: <b id="gg-visitor-count">…</b></span></p>
  </div>
 
  <section class="panel" id="bandSection" aria-label="Phones by price range">
@@ -1189,5 +1189,5 @@ renderTray();
 syncFilterUI();
 render();
 </script>
-<!-- Visitor counter (Abacus, no sign-up; counts silently, nothing displayed). View without incrementing: https://abacus.jasoncameron.dev/get/fahim24411.github.io/gadget-garden-visits --><script>fetch("https://abacus.jasoncameron.dev/hit/fahim24411.github.io/gadget-garden-visits").catch(function(){});</script></body>
+<!-- Visitor counter (Abacus, no sign-up). View without incrementing: https://abacus.jasoncameron.dev/get/fahim24411.github.io/gadget-garden-visits --><script>fetch("https://abacus.jasoncameron.dev/hit/fahim24411.github.io/gadget-garden-visits").then(function(r){return r.json();}).then(function(d){var e=document.getElementById("gg-visitor-count");if(e&&d&&typeof d.value==="number")e.textContent=d.value.toLocaleString("en-GB");}).catch(function(){var e=document.getElementById("gg-visitor-counter");if(e)e.style.display="none";});</script></body>
 </html>
