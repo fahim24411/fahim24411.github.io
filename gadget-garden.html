@@ -1189,5 +1189,5 @@ renderTray();
 syncFilterUI();
 render();
 </script>
-<!-- Visitor counter (Abacus, no sign-up). View without incrementing: https://abacus.jasoncameron.dev/get/fahim24411.github.io/gadget-garden-visits --><div id="gg-visitor-counter" style="text-align:center;padding:14px 10px 22px;font:14px system-ui,sans-serif;color:#64748b">Page visits: <span id="gg-visitor-count">…</span></div><script>fetch("https://abacus.jasoncameron.dev/hit/fahim24411.github.io/gadget-garden-visits").then(function(r){return r.json();}).then(function(d){var e=document.getElementById("gg-visitor-count");if(e&&d&&typeof d.value==="number")e.textContent=d.value.toLocaleString("en-GB");}).catch(function(){var e=document.getElementById("gg-visitor-counter");if(e)e.style.display="none";});</script></body>
+<!-- Visitor counter (Abacus, no sign-up; counts silently, nothing displayed). View without incrementing: https://abacus.jasoncameron.dev/get/fahim24411.github.io/gadget-garden-visits --><script>fetch("https://abacus.jasoncameron.dev/hit/fahim24411.github.io/gadget-garden-visits").catch(function(){});</script></body>
 </html>
