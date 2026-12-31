@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-BD">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Gadget Garden Bangladesh — Mobile Phone Price in Bangladesh</title>
-<meta name="description" content="Gadget Garden Bangladesh — mobile phone prices in Bangladesh. Browse the latest smartphone prices and order easily via WhatsApp.">
+<meta name="description" content="Gadget Garden Bangladesh — mobile phone price in Bangladesh. Compare 594+ Samsung, Apple iPhone, Google Pixel, Xiaomi and more smartphone prices in BDT, check specs, and order on WhatsApp.">
 <meta name="keywords" content="Gadget Garden Bangladesh, mobile phone price in Bangladesh, smartphone price in Bangladesh">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fahim24411.github.io/gadget-garden.html">
+<meta name="theme-color" content="#0b6e32">
+<meta name="geo.region" content="BD">
+<meta name="geo.placename" content="Bangladesh">
+<meta property="og:locale" content="en_BD">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gadget Garden Bangladesh">
 <meta property="og:title" content="Gadget Garden Bangladesh — Mobile Phone Price in Bangladesh">
-<meta property="og:description" content="Gadget Garden Bangladesh — mobile phone prices in Bangladesh. Browse the latest smartphone prices and order easily via WhatsApp.">
+<meta property="og:description" content="Gadget Garden Bangladesh — mobile phone price in Bangladesh. Compare 594+ Samsung, Apple iPhone, Google Pixel, Xiaomi and more smartphone prices in BDT, check specs, and order on WhatsApp.">
 <meta property="og:url" content="https://fahim24411.github.io/gadget-garden.html">
 <meta property="og:image" content="https://fahim24411.github.io/profile.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://fahim24411.github.io/profile.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Gadget Garden Bangladesh","url":"https://fahim24411.github.io/gadget-garden.html","description":"Latest mobile phone prices in Bangladesh with official and unofficial prices.","areaServed":"BD","currenciesAccepted":"BDT"}</script>
 <meta name="twitter:title" content="Gadget Garden Bangladesh — Mobile Phone Price in Bangladesh">
-<meta name="twitter:description" content="Gadget Garden Bangladesh — mobile phone prices in Bangladesh. Browse the latest smartphone prices and order easily via WhatsApp.">
+<meta name="twitter:description" content="Gadget Garden Bangladesh — mobile phone price in Bangladesh. Compare 594+ Samsung, Apple iPhone, Google Pixel, Xiaomi and more smartphone prices in BDT, check specs, and order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -728,7 +732,7 @@ Object.keys(CATALOG).forEach(function(brand){
       var price = Math.round((base + vi * (tier + 1) * 1800) / 10) * 10 - 1;
       PHONES.push({
         id: idx, brand: brand, model: model,
-        name: (brand === "Apple" || model.indexOf(brand.split(" ")[0]) === 0 ? model : brand + " " + model),
+        name: (brand === "Google Pixel" ? "Google " + model : (brand === "Apple" || model.indexOf(brand.split(" ")[0]) === 0 ? model : brand + " " + model)),
         ram: v[0], storage: v[1], price: price, tier: tier,
         display: spec[1],
         camera: spec[2],
